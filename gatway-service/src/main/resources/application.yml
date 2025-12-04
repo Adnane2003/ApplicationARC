@@ -1,0 +1,20 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: R1
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path= /users/**
+        - id: R2
+          uri: lb://INSCRIPTION-SERVICE
+          predicates:
+            - Path= /inscriptions/**
+        - id: R3
+          uri: lb://SOUTENANCE-SERVICE
+          predicates:
+            - Path= /soutenances/**
+        - id: R4
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path= /notification/**

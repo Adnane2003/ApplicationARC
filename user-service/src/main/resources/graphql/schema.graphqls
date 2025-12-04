@@ -1,0 +1,26 @@
+type User {
+    id: ID!
+    email: String!
+    firstName: String!
+    lastName: String!
+    phone: String
+    role: String!
+    status: String!
+}
+
+input CreateUserInput {
+    email: String!
+    firstName: String!
+    lastName: String!
+    phone: String
+    role: String!   # ex: "STUDENT", "ADMIN" selon ton enum
+}
+
+type Query {
+    users: [User!]!
+    userById(id: ID!): User
+}
+
+type Mutation {
+    createUser(input: CreateUserInput!): User!
+}
